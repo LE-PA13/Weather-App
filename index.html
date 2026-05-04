@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #1a1a2e;
+      color: white;
+    }
+    .card {
+      background: #16213e;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #0f3460;
+      color: white;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e94560;
+    }
+    #wynik {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    #temperatura {
+      font-size: 48px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🌤 Pogoda</h2>
+    <input type="text" id="miasto" placeholder="Wpisz miasto...">
+    <br>
+    <button onclick="pobierzPogode()">Sprawdź</button>
+    <div id="wynik"></div>
+  </div>
+
+  <script>
+async function pobierzPogode() {
+  const miasto = document.getElementById("miasto").value;
+  const url = `https://wttr.in/${miasto}?format=j1`;
+
+  const response = await fetch(url);
+  const dane = await response.json();
+
+  const temp = dane.current_condition[0].temp_C;
+  const opis = dane.current_condition[0].lang_pl[0].value;
+  const wilgotnosc = dane.current_condition[0].humidity;
+  const wiatr = dane.current_condition[0].windspeedKmph;
+
+  document.getElementById("wynik").innerHTML = `
+    <div id="temperatura">${temp}°C</div>
+    <p>${opis}</p>
+    <p>💧 Wilgotność: ${wilgotnosc}%</p>
+    <p>🌬 Wiatr: ${wiatr} km/h</p>
+  `;
+}
+  </script>
+</body>
+</html>
